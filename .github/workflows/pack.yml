@@ -43,7 +43,8 @@ jobs:
             --domain-owner "${{ vars.AWS_ACCOUNT_ID }}" \
             --repository orchard \
             --region us-east-1
-            
+            --config-file ./nuget.config
+
       - name: Verify CodeArtifact authentication
         shell: bash
         run: |
