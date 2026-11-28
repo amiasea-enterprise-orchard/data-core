@@ -8,9 +8,15 @@ on:
         description: AWS IAM role ARN used to authenticate with CodeArtifact.
         required: true
         type: string
+    inputs:
+      role_to_assume:
+        description: AWS IAM role ARN used to authenticate with CodeArtifact.
+        required: true
+        type: string
 
 permissions:
   contents: read
+  id-token: write
   id-token: write
 
 jobs:
