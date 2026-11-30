@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Amiasea.Tannin.Data.Core;
 
@@ -7,13 +6,11 @@ namespace Microsoft.Extensions.DependencyInjection;
 
 public static class DataCoreServiceCollectionExtensions
 {
-  public static IServiceCollection AddCoreData(
-      this IServiceCollection services,
-      IConfiguration configuration)
+  public static IServiceCollection AddCoreData(this IServiceCollection services)
   {
     services
         .AddOptions<DataCoreOptions>()
-        .Bind(configuration.GetSection("DataCore"))
+        .BindConfiguration("DataCore")
         .Validate(
             options => !string.IsNullOrWhiteSpace(options.ConnectionString),
             "DataCore:ConnectionString is required.")
